@@ -1,0 +1,8 @@
+{
+  "name": "nandita-portfolio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}
