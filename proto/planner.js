@@ -166,6 +166,7 @@
         .catch(function (e) {
           b.remove(); msgs.pop();
           if (e && e.code === 'rate_limited') { bubble('a', "Lots of people are planning right now. Give it a minute and try again?"); return; }
+          if (mode === 'api') { bubble('a', "The live version is taking a break right now. You can watch the sample chat instead."); setChips(['Watch the sample chat ▸']); chips.firstChild.onclick = function () { mode = 'replay'; start(); syncTg(); box.dataset.played = '1'; replay(); }; return; }
           mode = 'replay'; start(); syncTg();
         })
         .then(function () { busy = false; box.classList.remove('lpp-busy'); inp.focus({ preventScroll: true }); });

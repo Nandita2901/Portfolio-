@@ -84,6 +84,10 @@ async function planner(req, res, raw) {
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST" });
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.error("ANTHROPIC_API_KEY is not set in this Vercel project");
+    return res.status(503).json({ error: "no_key", reply: "I'm offline for a moment. Email Nandita at nanditaunairwork@gmail.com." });
+  }
 
   const isPlanner = req.body?.mode === "planner";
   const ip = ((req.headers["x-forwarded-for"] || "").split(",")[0] || "anon") + (isPlanner ? ":planner" : "");
