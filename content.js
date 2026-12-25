@@ -33,7 +33,7 @@ window.CONTENT = {
   projects: [
     {
       title: "An AI lesson planner for first-time volunteer teachers",
-      facts: ["It knows the Class 6 textbook: it can point to the chapter and page!", "For life skills, it first asks what you've noticed about the kids.", "It never asks how experienced you are. Everyone's a first-timer.", "Every lesson starts with exactly a 10-minute warm-up.", "It never numbers its questions, so it feels like a chat, not a form.", "When the plan's done, you get a file to send your coordinator."],   // Dot shares these as fun facts on the case page (things NOT already in the case study)
+      facts: ["It knows the Class 6 textbook: it can point to the chapter and page!", "For life skills, it first asks what you've noticed about the kids.", "It never asks how experienced you are. It assumes you're teaching for the first time.", "Every lesson starts with exactly a 10-minute warm-up.", "It never numbers its questions, so it reads like a chat.", "When the plan's done, you get a file to send your coordinator."],   // Dot shares these as fun facts on the case page (things NOT already in the case study)
       // The case study page for this project (its own design). Edit the words here.
       page: {
         layout: "planner",
@@ -82,7 +82,7 @@ window.CONTENT = {
             { k: "Fixing it", app: "A new release", plugin: "Edit the rules" },
             { k: "For volunteers", app: "One more app to learn", plugin: "A chat they already know" }
           ],
-          why: "The hard part was never the interface. It was the conversation."
+          why: "Most of the design work went into the conversation."
         },
         decisions: [
           { t: "Helps them plan, never plans for them" },
@@ -162,7 +162,7 @@ window.CONTENT = {
       art: "matrix",
       stat: "Now",
       statLabel: "exploring why freshers and seniors rarely connect",
-      change: "Knowledge that already sits in a company reaches the people who need it.",
+      change: "Freshers learn from the seniors sitting next to them.",
       outcome: "In progress. I'm researching this now and will share what I learn.",
       nda: "Anonymised.",
       sections: [
@@ -211,13 +211,13 @@ window.CONTENT = {
   dot: {
     name: "Dot",
     map:        { react: "Click a pin to explore!", more: "Each pin in the city opens a part of Nandita's story: My work at the domed landmark, About me on the flyover, Experience at the landmark's front door, and Say hi up in the glass offices." },
-    hero:       { react: "Hiya! Scroll down to fly in ✦", more: "Welcome to Nandita's corner of the city! She's a strategic designer in Bengaluru who figures out the real problem before drawing a single screen. Scroll down, I'll tag along." },
-    work:       { react: "Ooh, the good stuff!", more: "Three projects, zero filler: an AI lesson planner for volunteer teachers, a design system that made developers about 4x faster, and a fresh idea she's cooking right now. Pick one, I'll wait!" },
-    hello:      { react: "That's her! 👋", more: "Half strategist, half designer, fully curious. Research, service design and UX, with a soft spot for work that makes life better for people." },
-    experience: { react: "She's been busy!", more: "Full-time UX designer at LTM since 2025, after internships at Aubergine, All Well, Aline Partner and Monster.com. And on weekends? Volunteering with Make a Difference and Creative Dignity." },
-    words:      { react: "Aww, blushing", more: "What people who've worked with her say. (I didn't write these, honest.)" },
+    hero:       { react: "Hiya! Scroll down to fly in ✦", more: "Welcome to Nandita's corner of the city! She's a strategic designer in Bengaluru who works out the real problem before designing anything. Scroll down, I'll tag along." },
+    work:       { react: "Ooh, the good stuff!", more: "Three projects: an AI lesson planner for volunteer teachers, a design system that made developers about 4x faster, and an idea she's exploring now. Pick one!" },
+    hello:      { react: "That's her! 👋", more: "A strategist and a designer. Research, service design and UX, with a soft spot for work that makes life better for people." },
+    experience: { react: "She's been busy!", more: "Full-time UX designer at LTM since 2025, after internships at Aubergine, All Well, Aline Partner and Monster.com. She also volunteers with Make a Difference and Creative Dignity." },
+    words:      { react: "Aww, blushing", more: "What people who've worked with her say." },
     casestudy:  { react: "Ooh, the full story! Scroll down ✦", more: "This is the whole story behind the project: the problem, what she did, the hard calls and what changed. When you're done, the next case study is waiting at the bottom." },
-    contact:    { react: "Go on, say hi!", more: "Don't be shy, she doesn't bite. I might, a little. Email is the quickest way to reach her." }
+    contact:    { react: "Go on, say hi!", more: "Email is the quickest way to reach her. She replies!" }
   },
 
   /* ---------- Contact ---------- */
