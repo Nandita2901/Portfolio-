@@ -1912,6 +1912,14 @@ html body .gart:has(img){background:#E7EEEC!important}
 @keyframes ldrglow{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){#ldr svg,#ldr .sh,#ldr .ey,#ldr .bulb{animation:none}}
 </style>
+<style>/* Lesson planner prototype: Sample chat / Try it live toggle above the phone */
+html body .cpage .lp-pcol{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+html body .cpage .lpp-mode{display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:#E7EEEC;border:1px solid rgba(15,42,46,.1)}
+html body .cpage .lpp-mode button{font:600 13px/1 'Libre Franklin',Helvetica,Arial,sans-serif;padding:9px 16px;min-height:36px;border-radius:999px;border:0;background:transparent!important;color:#4F6466;cursor:pointer;transition:background .2s,color .2s}
+html body .cpage .lpp-mode button[aria-pressed="true"]{background:#0F2A2E!important;color:#FAF8F4}
+html body .cpage .lpp-mode button:disabled{opacity:.45;cursor:not-allowed}
+html body .cpage .lpp-mode button:focus-visible{outline:2px solid #0E6E64;outline-offset:2px}
+</style>
 </head>
 <body>
 <div id="ldr" role="status" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="14" x2="32" y2="5" stroke="#3CC4B4" stroke-width="3" stroke-linecap="round"/><circle class="bulb" cx="32" cy="4" r="4" fill="#3CC4B4"/><path d="M13 22 L17 6 L28 16 Z M51 22 L47 6 L36 16 Z" fill="#3CC4B4"/><rect x="7" y="14" width="50" height="44" rx="15" fill="#3CC4B4"/><rect x="14" y="24" width="36" height="24" rx="9" fill="#0F2A2E"/><g class="ey"><circle cx="25" cy="35" r="3.4" fill="#3CC4B4"/><circle cx="39" cy="35" r="3.4" fill="#3CC4B4"/></g><path d="M28 41 q4 4 8 0" stroke="#F6F8F7" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div class="sh"></div><p>Dot is getting the city ready…</p><div class="bar"><i></i></div></div>

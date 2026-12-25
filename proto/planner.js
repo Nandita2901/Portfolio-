@@ -50,7 +50,7 @@
     if (Fb) h += '<section class="lp-sec lp-fb"><div class="lp-in"><p class="lp-eyebrow">Feedback</p><h2 class="lp-h2">' + esc(Fb.title) + '</h2><div class="lp-fbs">' +
       (Fb.items || []).map(function (f) { return '<div class="lp-fbi"><div class="lp-said"><span>' + esc(f.label || 'They said') + '</span><p>' + esc(f.said) + '</p></div><i aria-hidden="true">↓</i><div class="lp-chg"><span>So I changed</span><p>' + esc(f.changed) + '</p></div></div>'; }).join('') + '</div></div></section>';
     // 8. final product + live prototype
-    h += '<section class="lp-sec lp-product" id="lp-try"><div class="lp-in lp-split"><div class="lp-phone"><div class="lp-proto" aria-label="Live lesson planner prototype"></div></div><div class="lp-ptxt"><p class="lp-eyebrow">Final product</p>' +
+    h += '<section class="lp-sec lp-product" id="lp-try"><div class="lp-in lp-split"><div class="lp-pcol"><div class="lpp-mode" role="group" aria-label="Prototype mode"><button type="button" data-m="replay" aria-pressed="true">Sample chat</button><button type="button" data-m="live" aria-pressed="false">Try it live</button></div><div class="lp-phone"><div class="lp-proto" aria-label="Live lesson planner prototype"></div></div></div><div class="lp-ptxt"><p class="lp-eyebrow">Final product</p>' +
       '<h2 class="lp-big">' + esc(F.headline) + '</h2>' +
       '<div class="lp-feats">' + (F.features || []).map(function (s) { return '<div class="lp-feat-i"><b>' + esc(s.n).replace(/ /g, '<br>') + '</b><span>' + esc(s.l) + '</span></div>'; }).join('') + '</div>' +
       (F.hint ? '<p class="lp-hint">✦ ' + esc(F.hint) + '</p>' : '') + '</div></div></section>';
@@ -154,12 +154,19 @@
       ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var opts = { cache: false, modelTier: 'default', onText: function (o) { if (o && o.text && o.text !== 'Thinking...') { b.classList.remove('lpp-typing'); fill(b, o.text, false); log.scrollTop = log.scrollHeight; } } };
       if (ctl) opts.signal = ctl.signal;
-      var run = sample ? sample(history(), opts) : fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'planner', messages: msgs }) }).then(function (r) { if (!r.ok) throw { code: 'http' }; return r.json(); });
+      var run = sample ? sample(history(), opts) : fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'planner', messages: msgs }), signal: opts.signal }).then(function (r) {
+        if (r.status === 429) throw { code: 'rate_limited' };
+        if (!r.ok) throw { code: 'http' };
+        if (/json/.test(r.headers.get('content-type') || '')) return r.json();
+        if (!r.body || !r.body.getReader) return r.text().then(function (t) { return { text: t }; });
+        var rd = r.body.getReader(), dec = new TextDecoder(), acc = '';
+        return (function pump() { return rd.read().then(function (c) { if (c.done) { acc += dec.decode(); return { text: acc }; } acc += dec.decode(c.value, { stream: true }); opts.onText({ text: acc }); return pump(); }); })();
+      });
       run.then(function (r) { var t = (r && (r.text || r.reply)) || ''; b.classList.remove('lpp-typing'); fill(b, t, true); msgs.push({ role: 'assistant', content: t }); log.scrollTop = log.scrollHeight; })
         .catch(function (e) {
           b.remove(); msgs.pop();
           if (e && e.code === 'rate_limited') { bubble('a', "Lots of people are planning right now. Give it a minute and try again?"); return; }
-          mode = 'replay'; start();
+          mode = 'replay'; start(); syncTg();
         })
         .then(function () { busy = false; box.classList.remove('lpp-busy'); inp.focus({ preventScroll: true }); });
     }
@@ -172,7 +179,10 @@
     inp.addEventListener('input', function () { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; });
     box.querySelector('.lpp-reset').onclick = start;
     var host = /claude\.ai|claudeusercontent|claude\.site|localhost|127\.0\.0\.1/.test(location.hostname) || !location.hostname;
-    var settled = false, settle = function (s) { if (settled) return; settled = true; sample = s || null; mode = s ? 'live' : (host ? 'replay' : 'api'); start(); };
+    var tg = box.closest('.lp-pcol') && box.closest('.lp-pcol').querySelector('.lpp-mode'), liveMode = null;
+    function syncTg() { if (!tg) return; [].forEach.call(tg.children, function (b) { var on = b.dataset.m === 'replay' ? mode === 'replay' : mode !== 'replay'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (b.dataset.m === 'live') { b.disabled = !liveMode; b.title = liveMode ? '' : 'The live version works on the hosted site'; } }); }
+    if (tg) tg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; var want = b.dataset.m === 'replay' ? 'replay' : liveMode; if (!want || want === mode) return; mode = want; start(); syncTg(); if (mode === 'replay') replay(); });
+    var settled = false, settle = function (s) { if (settled) return; settled = true; sample = s || null; liveMode = s ? 'live' : (host ? null : 'api'); mode = 'replay'; start(); syncTg(); };
     if (window.claude && window.claude.use) { window.claude.use('sample').then(settle, function () { settle(null); }); setTimeout(function () { settle(null); }, 8000); }
     else settle(null);
     if (!settled) { mode = 'wait'; empty(); form.style.display = ''; }
