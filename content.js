@@ -22,7 +22,7 @@ window.CONTENT = {
 
   /* ---------- Featured work ----------
      Each project:
-       title, summary (one or two lines on the card), tags, year,
+       title, industry (shown on the card), summary (one or two lines on the card), tags, year,
        change  = one line on what it changes for people,
        color   = card background,
        art     = "system", "cards" or "matrix" (built-in drawings),
@@ -32,30 +32,92 @@ window.CONTENT = {
        images  = optional pictures in the case study: { src, alt }   */
   projects: [
     {
-      title: "One design system for an insurer's legacy tools",
-      summary: "Brought several old mainframe applications into one consistent design for the company's own employees, and built the design system behind it.",
-      tags: ["Design systems", "Enterprise UX"],
-      year: "",
-      color: "#C9A24B",
-      art: "system",
-      change: "Employees get one clear way of working instead of relearning every screen.",
-      outcome: "Developers built a screen in half a day instead of two, about 4× faster, and these apps became the only consistent ones in the company.",
-      nda: "Under NDA. Company and screens are anonymised.",
-      sections: [
-        { heading: "The problem", text: "Employees worked across several legacy mainframe applications that each looked and behaved differently, so every task meant relearning the screen." },
-        { heading: "What I did", text: "As part of the UX team, I created the design system that unified these applications into one design: shared components, patterns and rules that developers could build from directly." },
-        { heading: "The hardest call", text: "Fewer clicks versus making people recheck what they typed. Speed and accuracy pulled in different directions. I kept confirmations only for high-risk tasks, added preview buttons and inline validation, and tested the flows with users." },
-        { heading: "Outcome", text: "A screen took 0.5 days to build instead of 2. The applications were consistent with each other, which other apps in the company were not." }
-      ],
-      images: []
-    },
-    {
       title: "An AI lesson planner for first-time volunteer teachers",
+      facts: ["It knows the Class 6 textbook: it can point to the chapter and page!", "For life skills, it first asks what you've noticed about the kids.", "It never asks how experienced you are. Everyone's a first-timer.", "Every lesson starts with exactly a 10-minute warm-up.", "It never numbers its questions, so it feels like a chat, not a form.", "When the plan's done, you get a file to send your coordinator."],   // Dot shares these as fun facts on the case page (things NOT already in the case study)
+      // The case study page for this project (its own design). Edit the words here.
+      page: {
+        layout: "planner",
+        impact: {
+          big: { from: "30 min", to: "5 min", l: "to plan a lesson, about 6× faster" },   // older layout, kept for reference
+          cards: [
+            { big: "6X", t: "Faster Lesson Planning", d: "It takes 5 minutes to plan a lesson instead of 30" },
+            { big: "2X", t: "more confidence", d: "The plan gives the volunteers more confidence to conduct class in a structured manner." }
+          ],
+          note: "Measured with volunteers planning real lessons on their phones, Dec 2026"
+        },
+        product: {
+          headline: "First-time volunteers walk into class with a lesson they planned themselves.",
+          features: [
+            { n: "1", l: "question at a time, so it works on a phone" },
+            { n: "45 min", l: "every plan fits the real class time, to the minute" },
+            { n: "₹0", l: "to run each activity: chalk, paper, stones and the children themselves" }
+          ],
+          hint: "Try it like a volunteer"
+        },
+        problem: {
+          statement: "First-time volunteers walked into class unprepared and overwhelmed.",
+          points: ["Most had never taught before", "A blank page and a busy week", "Low-resource classrooms: a board, chalk, little else"],
+          hmw: "How might we help a first-time volunteer plan a good lesson on their own, on their phone?"
+        },
+        process: [
+          { t: "Listened", d: "Talked to volunteers about how they plan" },
+          { t: "Set the rules", d: "What a good plan needs, written down" },
+          { t: "Built it", d: "A conversational assistant in Claude" },
+          { t: "Tested", d: "Real lessons, on volunteers' phones" },
+          { t: "Changed it", d: "Short chat, detailed plan" }
+        ],
+        research: {
+          title: "What volunteers told me",
+          findings: [
+            { q: "Didn't know where to start", d: "Planning alone took about 30 minutes." },
+            { q: "Plan on the go", d: "Between work and class, on a phone." }
+          ]
+        },
+        featured: {
+          eyebrow: "The biggest decision",
+          title: "A Claude plugin, not an app",
+          compare: [
+            { k: "Time to test", app: "Months", plugin: "Days" },
+            { k: "My time went into", app: "Screens, logins, hosting", plugin: "The conversation" },
+            { k: "Fixing it", app: "A new release", plugin: "Edit the rules" },
+            { k: "For volunteers", app: "One more app to learn", plugin: "A chat they already know" }
+          ],
+          why: "The hard part was never the interface. It was the conversation."
+        },
+        decisions: [
+          { t: "Helps them plan, never plans for them" },
+          { t: "Their idea comes first" },
+          { t: "One question at a time" },
+          { t: "Only what the classroom has" },
+          { t: "No children's names, ever" },
+          { t: "Minutes add up to the real class" }
+        ],
+        feedback: {
+          title: "What volunteers said, and what changed",
+          items: [
+            { said: "\"Too long, and not detailed enough.\"", changed: "Chat cut to 8-9 short but precise questions. The plan got much deeper: what to say, every question with its answer, and a table to measure each stage." },
+            { label: "They did", said: "Corrected it when it wrote the plan for them", changed: "It now waits for the volunteer's own idea, then builds on it. It helps them plan; it doesn't plan for them." }
+          ]
+        },
+        solution: {
+          flow: ["Subject", "Topic", "Grade", "The class", "Time", "Objective", "Their idea", "Plan"],
+          plan: [
+            { h: "Objective", d: "Children can show a fraction on a paper strip." },
+            { h: "I Do · 6 min", d: "Fold a strip into 4. \"1 part is shaded, so we say one-fourth.\"" },
+            { h: "We Do · 8 min", d: "Fold halves and eighths together. Every child holds up a strip." },
+            { h: "You Do · 12 min", d: "In pairs, show 3/4 and 2/8." },
+            { h: "Check · 7 min", d: "4 new fractions. Met if 3 of 4 are right." }
+          ]
+        }
+      },
+      industry: "Education · Non-profit",
       summary: "A phone-first AI assistant that helps volunteers for an education NGO plan their own lesson, one question at a time.",
       tags: ["AI product", "Conversation design"],
       year: "2026",
-      color: "#9A4E27",
-      art: "cards",
+      color: "#3CC4B4",
+      art: "img/lesson-planner.jpg",   // real shot of the plugin finishing a plan (was "cards")
+      stat: "1 question",
+      statLabel: "at a time, built for volunteers on their phones",
       change: "Volunteers walk into class prepared, so children get a better lesson.",
       outcome: "Volunteers tested it on their phones and reached finished, time-fitted lesson plans. Their first feedback reshaped it: shorter chat, more detailed plan.",
       nda: "",
@@ -68,12 +130,38 @@ window.CONTENT = {
       images: []
     },
     {
+      title: "One design system for an insurer's legacy tools",
+      facts: [],   // Dot shares these as fun facts on the case page (things NOT already in the case study). Empty = Dot just says "Scroll down for more!"
+      industry: "Insurance",
+      summary: "Brought several old mainframe applications into one consistent design for the company's own employees, and built the design system behind it.",
+      tags: ["Design systems", "Enterprise UX"],
+      year: "",
+      color: "#3CC4B4",
+      art: "system",
+      stat: "4×",
+      statLabel: "faster for developers to build each screen",
+      change: "Employees get one clear way of working instead of relearning every screen.",
+      outcome: "Developers built a screen in half a day instead of two, about 4× faster, and these apps became the only consistent ones in the company.",
+      nda: "Under NDA. Company and screens are anonymised.",
+      sections: [
+        { heading: "The problem", text: "Employees worked across several legacy mainframe applications that each looked and behaved differently, so every task meant relearning the screen." },
+        { heading: "What I did", text: "As part of the UX team, I created the design system that unified these applications into one design: shared components, patterns and rules that developers could build from directly." },
+        { heading: "The hardest call", text: "Fewer clicks versus making people recheck what they typed. Speed and accuracy pulled in different directions. I kept confirmations only for high-risk tasks, added preview buttons and inline validation, and tested the flows with users." },
+        { heading: "Outcome", text: "A screen took 0.5 days to build instead of 2. The applications were consistent with each other, which other apps in the company were not." }
+      ],
+      images: []
+    },
+    {
       title: "Helping freshers learn from the people around them",
+      facts: [],   // Dot shares these as fun facts on the case page (things NOT already in the case study). Empty = Dot just says "Scroll down for more!"
+      industry: "Workplace learning",
       summary: "Currently exploring. Freshers at large companies sit next to experienced people but rarely learn from them. Why, and what would make it easy?",
       tags: ["Strategy", "Research"],
       year: "In progress",
-      color: "#E9E1D8",
+      color: "#3CC4B4",
       art: "matrix",
+      stat: "Now",
+      statLabel: "exploring why freshers and seniors rarely connect",
       change: "Knowledge that already sits in a company reaches the people who need it.",
       outcome: "In progress. I'm researching this now and will share what I learn.",
       nda: "Anonymised.",
@@ -88,12 +176,13 @@ window.CONTENT = {
 
   /* ---------- About me ---------- */
   photo: "",                              // e.g. "img/nandita.jpg"
+  cutout: "img/nandita-cutout.png",        // About card: Nandita cut out on a soft background, tags and tools around her
   skills: ["Strategy", "UX design", "Business design", "Social impact", "Research", "UI design"],   // up to 8 fit around the photo
   tools: ["Figma", "Illustrator", "Photoshop", "InDesign"],
   aboutLine: "",   // shown right under "About me."
   // your story, shown in About under the line above
-  story: "I design for the world I want to live in: one where people's needs are noticed and met, not worked around. Every project is a small piece of it. Making complex tools clear for the people who use them every day. Helping first-time volunteers walk into a classroom ready to teach. Helping freshers learn from the people around them. Outside work, I've been volunteering since 2021, because change happens in small, everyday places too.",
-  quote: "Every project is a small piece of the world I want to live in.",   // the big line in About
+  story: "",   // (removed 18 Dec: the tagline below says it)
+  quote: "I design for the world I want to live in: one where people's needs are noticed and met, not worked around.",   // the big line in About
   workIntro: "Three pieces of the world I want to live in.",   // shown under "My work"
   mixLine: "I mix<br>strategy + design",
 
@@ -121,11 +210,13 @@ window.CONTENT = {
      speech bubble; "more" is what visitors see when they tap Dot (Know more). */
   dot: {
     name: "Dot",
-    hero:       { react: "Hiya! I'm Dot ✦", more: "Welcome to Nandita's corner of the city! She's a strategic designer in Bengaluru who figures out the real problem before drawing a single screen. Scroll down, I'll tag along." },
-    work:       { react: "Ooh, the good stuff!", more: "Three projects, zero filler: a design system that made developers about 4x faster, an AI lesson planner for volunteer teachers, and a fresh idea she's cooking right now. Pick one, I'll wait!" },
+    map:        { react: "Click a pin to explore!", more: "Each pin in the city opens a part of Nandita's story: My work at the domed landmark, About me on the flyover, Experience at the landmark's front door, and Say hi up in the glass offices." },
+    hero:       { react: "Hiya! Scroll down to fly in ✦", more: "Welcome to Nandita's corner of the city! She's a strategic designer in Bengaluru who figures out the real problem before drawing a single screen. Scroll down, I'll tag along." },
+    work:       { react: "Ooh, the good stuff!", more: "Three projects, zero filler: an AI lesson planner for volunteer teachers, a design system that made developers about 4x faster, and a fresh idea she's cooking right now. Pick one, I'll wait!" },
     hello:      { react: "That's her! 👋", more: "Half strategist, half designer, fully curious. Research, service design and UX, with a soft spot for work that makes life better for people." },
     experience: { react: "She's been busy!", more: "Full-time UX designer at LTM since 2025, after internships at Aubergine, All Well, Aline Partner and Monster.com. And on weekends? Volunteering with Make a Difference and Creative Dignity." },
     words:      { react: "Aww, blushing", more: "What people who've worked with her say. (I didn't write these, honest.)" },
+    casestudy:  { react: "Ooh, the full story! Scroll down ✦", more: "This is the whole story behind the project: the problem, what she did, the hard calls and what changed. When you're done, the next case study is waiting at the bottom." },
     contact:    { react: "Go on, say hi!", more: "Don't be shy, she doesn't bite. I might, a little. Email is the quickest way to reach her." }
   },
 

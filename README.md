@@ -1,10 +1,12 @@
 # Nandita Nair, design portfolio
 
-Static site with a Three.js daylight city behind the page, plus one Vercel serverless function for Dot, the chat bot.
+Static "explore the city" site: you sink through the clouds into an animated city video, then click pins to open each section. Plus one Vercel serverless function for Dot, the chat bot.
 
-- `index.html`: the page (layout, styles, 3D city)
+- `index.html`: the page (layout, styles, city, loading screen, case study pages)
 - `content.js`: all editable text, projects and links
 - `art.js`: project card drawings
+- `proto/`: the Lesson Planner case study page and its working prototype
+- `img/`, `video/`: images and the city video
 - `dc-lite.js`: small rendering runtime
 - `api/ask.js`: Dot's chat (needs `ANTHROPIC_API_KEY` set in Vercel project settings, never in code)
 
