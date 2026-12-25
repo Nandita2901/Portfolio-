@@ -1921,6 +1921,14 @@ html body .cpage .lpp-mode button[aria-pressed="true"]{background:#0F2A2E!import
 html body .cpage .lpp-mode button:disabled{opacity:.45;cursor:not-allowed}
 html body .cpage .lpp-mode button:focus-visible{outline:2px solid #0E6E64;outline-offset:2px}
 </style>
+<style>/* Prototype phone: one fixed size, and wide replies (plan tables, long words) scroll inside instead of stretching */
+html body .cpage .lp-pcol>.lp-phone .lp-proto{height:620px!important;max-height:none!important}
+@media (max-width:760px){html body .cpage .lp-pcol>.lp-phone .lp-proto{height:560px!important}}
+html body .cpage .lpp-log{overflow-x:hidden!important;overflow-wrap:anywhere}
+html body .cpage .lpp-m{overflow-wrap:anywhere;word-break:break-word}
+html body .cpage .lpp-m .lp-tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html body .cpage .lpp-m .lp-tw table{min-width:0;width:100%}
+</style>
 </head>
 <body>
 <div id="ldr" role="status" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="14" x2="32" y2="5" stroke="#3CC4B4" stroke-width="3" stroke-linecap="round"/><circle class="bulb" cx="32" cy="4" r="4" fill="#3CC4B4"/><path d="M13 22 L17 6 L28 16 Z M51 22 L47 6 L36 16 Z" fill="#3CC4B4"/><rect x="7" y="14" width="50" height="44" rx="15" fill="#3CC4B4"/><rect x="14" y="24" width="36" height="24" rx="9" fill="#0F2A2E"/><g class="ey"><circle cx="25" cy="35" r="3.4" fill="#3CC4B4"/><circle cx="39" cy="35" r="3.4" fill="#3CC4B4"/></g><path d="M28 41 q4 4 8 0" stroke="#F6F8F7" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div class="sh"></div><p>Dot is getting the city ready…</p><div class="bar"><i></i></div></div>
@@ -1929,7 +1937,7 @@ html body .cpage .lpp-mode button:focus-visible{outline:2px solid #0E6E64;outlin
 function set(v){pg=Math.max(pg,v);bar.style.width=pg+'%'}set(10);
 var tk=setInterval(function(){if(pg<85)set(pg+3)},250);
 function finish(){if(done)return;done=true;clearInterval(tk);set(100);setTimeout(function(){L.classList.add('out');setTimeout(function(){L.remove()},700)},Math.max(250,900-(Date.now()-t0)))}
-var gotLoad=false,gotVid=false;function check(){if(gotLoad&&gotVid)finish()}
+var gotLoad=false,gotVid=/^#work\/\d/.test(location.hash);function check(){if(gotLoad&&gotVid)finish()}
 addEventListener('load',function(){gotLoad=true;set(70);check()});
 (function waitVid(){var v=document.querySelector('#stage3d video');if(!v){if(!done)return setTimeout(waitVid,100);return}
 if(v.readyState>=3){gotVid=true;check()}else{v.addEventListener('canplay',function(){gotVid=true;set(90);check()},{once:true});v.addEventListener('error',function(){gotVid=true;check()},{once:true})}})();
