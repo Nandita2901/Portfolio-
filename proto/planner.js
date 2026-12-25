@@ -181,8 +181,11 @@
     var host = /claude\.ai|claudeusercontent|claude\.site|localhost|127\.0\.0\.1/.test(location.hostname) || !location.hostname;
     var tg = box.closest('.lp-pcol') && box.closest('.lp-pcol').querySelector('.lpp-mode'), liveMode = null;
     function syncTg() { if (!tg) return; [].forEach.call(tg.children, function (b) { var on = b.dataset.m === 'replay' ? mode === 'replay' : mode !== 'replay'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (b.dataset.m === 'live') { b.disabled = !liveMode; b.title = liveMode ? '' : 'The live version works on the hosted site'; } }); }
-    if (tg) tg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; var want = b.dataset.m === 'replay' ? 'replay' : liveMode; if (!want || want === mode) return; mode = want; start(); syncTg(); if (mode === 'replay') replay(); });
-    var settled = false, settle = function (s) { if (settled) return; settled = true; sample = s || null; liveMode = s ? 'live' : (host ? null : 'api'); mode = 'replay'; start(); syncTg(); };
+    if (tg) tg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; var want = b.dataset.m === 'replay' ? 'replay' : liveMode; if (!want || want === mode) return; mode = want; start(); syncTg(); if (mode === 'replay') { box.dataset.played = '1'; replay(); } });
+    var settled = false, settle = function (s) { if (settled) return; settled = true; sample = s || null; liveMode = s ? 'live' : (host ? null : 'api'); mode = 'replay'; start(); syncTg();
+      // the sample chat plays by itself the first time the phone comes into view
+      var go = function () { if (mode === 'replay' && !box.dataset.played) { box.dataset.played = '1'; replay(); } };
+      if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); go(); } }, { threshold: .35 }); io.observe(box); } else go(); };
     if (window.claude && window.claude.use) { window.claude.use('sample').then(settle, function () { settle(null); }); setTimeout(function () { settle(null); }, 8000); }
     else settle(null);
     if (!settled) { mode = 'wait'; empty(); form.style.display = ''; }
