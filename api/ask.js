@@ -59,6 +59,7 @@ async function planner(req, res, raw) {
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       system: PLANNER_SYSTEM,
+      cache_control: { type: "ephemeral" }, // the planner prompt is long; caching cuts the cost of each message a lot
       messages,
     });
     stream.on("text", (t) => {
@@ -117,6 +118,7 @@ export default async function handler(req, res) {
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       system: SYSTEM,
+      cache_control: { type: "ephemeral" }, // reuse the long prompt between messages: cheaper and faster
       messages,
     });
     if (response.stop_reason === "refusal") {
