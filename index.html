@@ -1970,6 +1970,14 @@ html body .lp-rule{background:none!important;border:0!important;border-top:1px s
 html body .lp-rule .lp-n{font-size:15px!important;font-weight:700!important;color:#0E6E64!important;flex:none}
 html body .lp-rule b{font-size:18px!important}
 </style>
+<style>/* Smaller pins on phones (Nandita, 29 Dec); invisible padding keeps a 44px tap area */
+@media (max-width:760px){
+html body #stage3d .ph-pin b{min-height:30px!important;padding:6px 12px!important;font-size:13px!important;font-weight:600!important;position:relative;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 8px 18px rgba(15,42,46,.45)!important}
+html body #stage3d .ph-pin b::after{content:"";position:absolute;inset:-8px -4px}
+html body #stage3d .ph-pin i{height:26px!important;width:2px!important}
+html body #stage3d .ph-pin em{width:12px!important;height:12px!important;box-shadow:0 0 0 3px rgba(250,248,244,.95),0 0 12px 4px rgba(60,196,180,.5)!important}
+html body #stage3d .ph-pin:hover b{transform:none}
+}</style>
 </head>
 <body>
 <div id="ldr" role="status" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="14" x2="32" y2="5" stroke="#3CC4B4" stroke-width="3" stroke-linecap="round"/><circle class="bulb" cx="32" cy="4" r="4" fill="#3CC4B4"/><path d="M13 22 L17 6 L28 16 Z M51 22 L47 6 L36 16 Z" fill="#3CC4B4"/><rect x="7" y="14" width="50" height="44" rx="15" fill="#3CC4B4"/><rect x="14" y="24" width="36" height="24" rx="9" fill="#0F2A2E"/><g class="ey"><circle cx="25" cy="35" r="3.4" fill="#3CC4B4"/><circle cx="39" cy="35" r="3.4" fill="#3CC4B4"/></g><path d="M28 41 q4 4 8 0" stroke="#F6F8F7" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div class="sh"></div><p>Dot is getting the city ready…</p><div class="bar"><i></i></div></div>
