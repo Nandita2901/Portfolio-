@@ -75,7 +75,7 @@ window.CONTENT = {
         },
         featured: {
           eyebrow: "The biggest decision",
-          title: "A Claude plugin, not an app",
+          title: "A Claude skill, not an app",
           compare: [
             { k: "Time to test", app: "Months", plugin: "Days" },
             { k: "My time went into", app: "Screens, logins, hosting", plugin: "The conversation" },

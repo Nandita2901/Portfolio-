@@ -15,7 +15,7 @@
       '<h1 class="lp-title">' + esc(x.title) + '</h1>' +
       '<a class="lp-jump" href="#lp-try" data-lpjump="1">Try the live prototype ↓</a></div>' +
       '<a class="lp-mini" href="#lp-try" data-lpjump="1" aria-label="Jump to the live prototype"><span class="lp-mini-bar"><i aria-hidden="true">☰</i>Plan a lesson ⌄<i aria-hidden="true">↗</i></span>' +
-      '<span class="lp-mini-body"><b>Ready to plan your lesson?</b><span>The lesson-planner plugin helps first-time volunteers plan their own lesson, one question at a time.</span></span></a></div>' +
+      '<span class="lp-mini-body"><b>Ready to plan your lesson?</b><span>The lesson-planner skill helps first-time volunteers plan their own lesson, one question at a time.</span></span></a></div>' +
       '<div class="lp-imp"><p class="lp-eyebrow">Impact</p><div class="lp-icards">' +
       (I.cards || []).map(function (c, k) { return '<div class="lp-icard' + (k === 0 ? ' lp-icard-a' : '') + '"><p class="lp-ic-h"><b>' + esc(c.big) + '</b> ' + esc(c.t) + '</p><p class="lp-ic-d">' + esc(c.d) + '</p></div>'; }).join('') + '</div>' +
       (I.note ? '<p class="lp-note">' + esc(I.note) + '</p>' : '') + '</div>' +
@@ -26,14 +26,14 @@
       '<ul class="lp-pts">' + (Pr.points || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       (Pr.hmw ? '<p class="lp-hmw">' + esc(Pr.hmw) + '</p>' : '') + '</div></section>';
     // 3. process + research
-    h += '<section class="lp-sec lp-process"><div class="lp-in"><p class="lp-eyebrow">Process</p><h2 class="lp-h2">From a blank page to a tested plugin</h2><div class="lp-proc"><ol class="lp-steps">' +
+    h += '<section class="lp-sec lp-process"><div class="lp-in"><p class="lp-eyebrow">Process</p><h2 class="lp-h2">From a blank page to a tested skill</h2><div class="lp-proc"><ol class="lp-steps">' +
       (P.process || []).map(function (s, k) { return '<li><span class="lp-dot">' + (k + 1) + '</span><b>' + esc(s.t) + '</b><p>' + esc(s.d) + '</p></li>'; }).join('') + '</ol>' +
       (R ? '<div class="lp-research"><h3 class="lp-h3">' + esc(R.title) + '</h3><div class="lp-finds">' +
         (R.findings || []).map(function (f) { return '<div class="lp-find"><p class="lp-q">' + esc(f.q) + '</p><p>' + esc(f.d) + '</p></div>'; }).join('') + '</div></div>' : '') +
       '</div></div></section>';
     // 4. the big decision
     if (Fe) h += '<section class="lp-sec lp-feat"><div class="lp-in"><p class="lp-eyebrow">' + esc(Fe.eyebrow) + '</p><h2 class="lp-big">' + esc(Fe.title) + '</h2>' +
-      '<div class="lp-cmp" role="table" aria-label="App versus plugin"><div class="lp-cr lp-ch" role="row"><span role="columnheader"><span class="sr-only">Compared on</span></span><span role="columnheader">An app</span><span role="columnheader">A Claude plugin</span></div>' +
+      '<div class="lp-cmp" role="table" aria-label="App versus skill"><div class="lp-cr lp-ch" role="row"><span role="columnheader"><span class="sr-only">Compared on</span></span><span role="columnheader">An app</span><span role="columnheader">A Claude skill</span></div>' +
       (Fe.compare || []).map(function (c) { return '<div class="lp-cr" role="row"><span role="rowheader">' + esc(c.k) + '</span><span role="cell">' + esc(c.app) + '</span><span role="cell" class="lp-win">' + esc(c.plugin) + '</span></div>'; }).join('') + '</div>' +
       (Fe.why ? '<p class="lp-why">' + esc(Fe.why) + '</p>' : '') + '</div></section>';
     // 5. the rules
@@ -106,11 +106,11 @@
     var ICS = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 14h12"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="12" cy="14" r="2" fill="#fff"/></svg>';
     var ICU = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>';
     var ICV = '<svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg>';
-    box.innerHTML = '<div class="lpp-top"><span class="lpp-ic" aria-hidden="true">' + ICM + '</span><div class="lpp-tt"><b class="lpp-ttl">Plan a lesson ' + ICV + '</b><small class="lpp-st">lesson-planner plugin</small></div><button type="button" class="lpp-reset" title="New chat" aria-label="New chat">' + ICN + '</button></div>' +
+    box.innerHTML = '<div class="lpp-top"><span class="lpp-ic" aria-hidden="true">' + ICM + '</span><div class="lpp-tt"><b class="lpp-ttl">Plan a lesson ' + ICV + '</b><small class="lpp-st">lesson-planner skill</small></div><button type="button" class="lpp-reset" title="New chat" aria-label="New chat">' + ICN + '</button></div>' +
       '<div class="lpp-log" role="log" aria-live="polite"></div>' +
       '<div class="lpp-chips"></div>' +
       '<form class="lpp-form"><div class="lpp-box"><textarea class="lpp-in" rows="1" placeholder="Reply…" aria-label="Your message"></textarea>' +
-      '<div class="lpp-tools"><span class="lpp-plus" aria-hidden="true">+</span><span class="lpp-plus lpp-tl" aria-hidden="true">' + ICS + '</span><span class="lpp-plug" title="Plugin in use">lesson-planner</span><span class="lpp-sp"></span><button type="submit" class="lpp-send" aria-label="Send">' + ICU + '</button></div></div></form>';
+      '<div class="lpp-tools"><span class="lpp-plus" aria-hidden="true">+</span><span class="lpp-plus lpp-tl" aria-hidden="true">' + ICS + '</span><span class="lpp-plug" title="Skill in use">lesson-planner</span><span class="lpp-sp"></span><button type="submit" class="lpp-send" aria-label="Send">' + ICU + '</button></div></div></form>';
     var log = box.querySelector('.lpp-log'), form = box.querySelector('.lpp-form'), inp = box.querySelector('.lpp-in'), chips = box.querySelector('.lpp-chips'), st = box.querySelector('.lpp-st');
     var msgs = [], busy = false, sample = null, mode = 'wait', ctl = null, replayT = 0;
     function isPlan(t) { return /\|.*\|/.test(t) && /Objective/i.test(t); }
@@ -133,11 +133,11 @@
     function fill(d, text, done) { d.innerHTML = md(text); if (done && isPlan(text)) copyBtn(d, text); if (done && text) acts(d, text); }
     function bubble(who, text, done) { var d = document.createElement('div'); d.className = 'lpp-m lpp-' + who; if (who === 'a') fill(d, text, done); else d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
     function setChips(list) { chips.innerHTML = ''; (list || []).forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'lpp-chip'; b.textContent = c; b.onclick = function () { send(c); }; chips.appendChild(b); }); }
-    function empty() { log.innerHTML = '<div class="lpp-empty"><p class="lpp-hello">Ready to plan your lesson?</p><p class="lpp-sub2">The <b>lesson-planner</b> plugin helps first-time volunteers plan their own lesson, one question at a time.</p></div>'; }
+    function empty() { log.innerHTML = '<div class="lpp-empty"><p class="lpp-hello">Ready to plan your lesson?</p><p class="lpp-sub2">The <b>lesson-planner</b> skill helps first-time volunteers plan their own lesson, one question at a time.</p></div>'; }
     function start() {
       clearTimeout(replayT); if (ctl) try { ctl.abort(); } catch (e) {}
       msgs = []; busy = false; empty();
-      st.textContent = mode === 'replay' ? 'lesson-planner plugin · sample chat' : 'lesson-planner plugin';
+      st.textContent = mode === 'replay' ? 'lesson-planner skill · sample chat' : 'lesson-planner skill';
       if (mode === 'replay') { form.style.display = 'none'; setChips(['Watch a sample chat ▸']); chips.firstChild.onclick = replay; }
       else { form.style.display = ''; setChips(['Help me plan a lesson', 'I\u2019m teaching life skills']); }
     }
