@@ -1440,7 +1440,7 @@ html body #hello .abstage~figure .story{display:block!important;width:100%!impor
     e.preventDefault(); var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1); w.scrollTop += d;
   }, { passive: false });
   var ty = null;
-  addEventListener('touchstart', function (e) { var w = openW(); ty = (w && !w.contains(e.target) && e.touches.length === 1) ? e.touches[0].clientY : null; }, { passive: true });
+  addEventListener('touchstart', function (e) { var w = openW(); ty = (w && !w.contains(e.target) && !(e.target.closest && e.target.closest('.case,.cpage,[role=dialog][aria-label$="know more"]')) && e.touches.length === 1) ? e.touches[0].clientY : null; }, { passive: true });
   addEventListener('touchmove', function (e) { if (ty == null) return; var w = openW(); if (!w) return; var y = e.touches[0].clientY; w.scrollTop += ty - y; ty = y; e.preventDefault(); }, { passive: false });
   addEventListener('touchend', function () { ty = null; }, { passive: true });
 })();
@@ -1452,7 +1452,7 @@ html body #hello .abstage~figure .story{display:block!important;width:100%!impor
 <script src="dc-lite.js"></script>
 <style>/* Case study: its own page (#work/N), city hidden behind */
 html.case-on,html.case-on body{overflow:hidden!important}
-html body .cpage{position:fixed;inset:0;z-index:95;overflow-y:auto;overscroll-behavior:contain;background:#FAF8F4!important;color:#0F2A2E!important;font-family:'Libre Franklin',Helvetica,Arial,sans-serif;border-radius:0!important;animation:cpIn .45s cubic-bezier(.2,.8,.2,1)}
+html body .cpage{position:fixed;inset:0;z-index:95;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;background:#FAF8F4!important;color:#0F2A2E!important;font-family:'Libre Franklin',Helvetica,Arial,sans-serif;border-radius:0!important;animation:cpIn .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes cpIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .cp-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,48px);background:rgba(250,248,244,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(15,42,46,.1)}
 .cp-back{font:600 14px 'Libre Franklin',Helvetica,Arial,sans-serif;color:#0F2A2E;background:transparent;border:1px solid rgba(15,42,46,.25);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .2s,border-color .2s}
