@@ -2834,5 +2834,19 @@ window.dcMount(Component, document.getElementById('tpl'), document.body, { anima
   },true);
 })();
 </script>
+<style>/* iPhone: never show the system play button over the city video */
+.ph-vid::-webkit-media-controls,.ph-vid::-webkit-media-controls-start-playback-button,.ph-vid::-webkit-media-controls-overlay-play-button,.ph-vid::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
+.ph-vid{pointer-events:none}</style>
+<script>
+/* iPhone Low Power Mode refuses autoplay: keep the still poster, then start the video on the first tap */
+(function () {
+  function vid() { return document.querySelector('.ph-vid'); }
+  function prep() { var v = vid(); if (!v) return; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('webkit-playsinline', ''); v.controls = false; }
+  function kick() { var v = vid(); if (!v) return; prep(); if (v.paused && !document.querySelector('.cpage') && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  ['touchend', 'click', 'pointerup', 'keydown'].forEach(function (t) { addEventListener(t, kick, { passive: true, capture: true }); });
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', prep); else prep();
+  setTimeout(prep, 0); addEventListener('load', prep);
+})();
+</script>
 </body>
 </html>
