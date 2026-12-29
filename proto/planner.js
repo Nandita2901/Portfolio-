@@ -53,7 +53,7 @@
     h += '<section class="lp-sec lp-product" id="lp-try"><div class="lp-in lp-split"><div class="lp-pcol"><div class="lpp-mode" role="group" aria-label="Prototype mode"><button type="button" data-m="replay" aria-pressed="true">Sample chat</button><button type="button" data-m="live" aria-pressed="false">Try it live</button></div><div class="lp-phone"><div class="lp-proto" aria-label="Live lesson planner prototype"></div></div></div><div class="lp-ptxt"><p class="lp-eyebrow">Final product</p>' +
       '<h2 class="lp-big">' + esc(F.headline) + '</h2>' +
       '<div class="lp-feats">' + (F.features || []).map(function (s) { return '<div class="lp-feat-i"><b>' + esc(s.n).replace(/ /g, '<br>') + '</b><span>' + esc(s.l) + '</span></div>'; }).join('') + '</div>' +
-      (F.hint ? '<p class="lp-hint">✦ ' + esc(F.hint) + '</p>' : '') + '</div></div></section>';
+      (F.hint ? '<p class="lp-hint">' + esc(F.hint) + '</p>' : '') + '</div></div></section>';
     if (x.nda) h += '<p class="lp-nda">' + esc(x.nda) + '</p>';
     return h;
   };
