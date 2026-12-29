@@ -211,12 +211,12 @@ window.CONTENT = {
   dot: {
     name: "Dot",
     map:        { react: "Click a pin to explore!", more: "Each pin in the city opens a part of Nandita's story: My work at the domed landmark, About me on the flyover, Experience at the landmark's front door, and Say hi up in the glass offices." },
-    hero:       { react: "Hiya! Scroll down to fly in ✦", more: "Welcome to Nandita's corner of the city! She's a strategic designer in Bengaluru who works out the real problem before designing anything. Scroll down, I'll tag along." },
+    hero:       { react: "Hiya! Scroll down to fly in", more: "Welcome to Nandita's corner of the city! She's a strategic designer in Bengaluru who works out the real problem before designing anything. Scroll down, I'll tag along." },
     work:       { react: "Ooh, the good stuff!", more: "Three projects: an AI lesson planner for volunteer teachers, a design system that made developers about 4x faster, and an idea she's exploring now. Pick one!" },
     hello:      { react: "That's her! 👋", more: "A strategist and a designer. Research, service design and UX, with a soft spot for work that makes life better for people." },
     experience: { react: "She's been busy!", more: "Full-time UX designer at LTM since 2025, after internships at Aubergine, All Well, Aline Partner and Monster.com. She also volunteers with Make a Difference and Creative Dignity." },
     words:      { react: "Aww, blushing", more: "What people who've worked with her say." },
-    casestudy:  { react: "Ooh, the full story! Scroll down ✦", more: "This is the whole story behind the project: the problem, what she did, the hard calls and what changed. When you're done, the next case study is waiting at the bottom." },
+    casestudy:  { react: "Ooh, the full story! Scroll down", more: "This is the whole story behind the project: the problem, what she did, the hard calls and what changed. When you're done, the next case study is waiting at the bottom." },
     contact:    { react: "Go on, say hi!", more: "Email is the quickest way to reach her. She replies!" }
   },
 

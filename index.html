@@ -1940,6 +1940,36 @@ html body .cpage .lp-fbi>.lp-said p,html body .cpage .lp-fbi>.lp-chg p{margin:0!
 html body .cpage .lp-fbi>i{place-items:center start!important;padding-left:24px;font-size:20px!important;line-height:1}
 html body .cpage .lp-fbi>i::before{content:"";position:absolute}
 </style>
+<style>/* Design unslop (25 Dec, Nandita): fewer template patterns.
+   1 no eyebrow labels, 2 italic serif only in the hero headline, 3 rules as a plain list,
+   4 process as a plain numbered list, 5 no pill chips for tags/flow, 6 no left-stripe callouts */
+html body .lp-eyebrow,html body .cp-eyebrow,html body .lp-imp>.lp-eyebrow{display:none!important}
+html body #work div:has(>h2)::before,html body #hello .hl>div:first-child::before,html body #experience div:has(>h2)::before{content:none!important;display:none!important}
+html body .pull,html body #hello .pull,html body .herotext p,html body .cp-change p,html body .lp-hmw,html body .lp-why,html body .cp-hi p i,html body .sec-intro,html body p.sec-intro,html body .uns-plain{font-family:'Libre Franklin',Helvetica,Arial,sans-serif!important;font-style:normal!important;letter-spacing:-.01em!important}
+html body .cp-hi p i{font-size:1em!important;font-weight:inherit!important;color:inherit!important}
+html body .pull,html body #hello .pull{font-weight:500!important}
+/* 6: callouts become plain text */
+html body #contact>div::before{content:none!important;display:none!important}
+html body .cpage .lp-feat .lp-why,html body .cpage .lp-why,html body .cpage .lp-hmw,html body .cpage section.lp-problem p.lp-hmw{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body .cpage .lp-steps li:last-child .lp-dot{background:none!important}
+html body .lp-hmw,html body .lp-why{border-left:0!important;padding-left:0!important;background:none!important;font-weight:500!important;font-size:clamp(20px,1.8vw,24px)!important;line-height:1.35!important}
+/* 5: problem tags and the chat flow as plain text */
+html body .lp-pts{display:block!important}
+html body .lp-pts li{display:inline!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-size:16px!important;color:#4F6466!important}
+html body .lp-pts li+li::before{content:" · ";color:#8A9A9B}
+html body .lp-flow .lp-chip{background:none!important;border:0!important;padding:0!important;border-radius:0!important;color:#0F2A2E!important;font-weight:500}
+html body .lp-flow .lp-chip-end{color:#0E6E64!important;font-weight:700!important}
+html body .lp-flow i{color:#8A9A9B!important}
+/* 4: process as a plain numbered list (no circles, no connecting line) */
+html body .lp-steps::before{display:none!important;content:none!important}
+html body .lp-steps .lp-dot{background:none!important;border:0!important;width:auto!important;height:auto!important;border-radius:0!important;color:#0E6E64!important;font-weight:700!important;display:block!important;text-align:left!important;margin:0 0 6px!important;box-shadow:none!important;font-size:15px!important}
+html body .lp-steps .lp-dot::after{content:"."}
+/* 3: rules as a plain two-column numbered list, not cards */
+html body .lp-rules{gap:0 48px!important}
+html body .lp-rule{background:none!important;border:0!important;border-top:1px solid rgba(15,42,46,.12)!important;border-radius:0!important;box-shadow:none!important;padding:16px 0!important;display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:16px!important;min-height:0!important}
+html body .lp-rule .lp-n{font-size:15px!important;font-weight:700!important;color:#0E6E64!important;flex:none}
+html body .lp-rule b{font-size:18px!important}
+</style>
 </head>
 <body>
 <div id="ldr" role="status" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="14" x2="32" y2="5" stroke="#3CC4B4" stroke-width="3" stroke-linecap="round"/><circle class="bulb" cx="32" cy="4" r="4" fill="#3CC4B4"/><path d="M13 22 L17 6 L28 16 Z M51 22 L47 6 L36 16 Z" fill="#3CC4B4"/><rect x="7" y="14" width="50" height="44" rx="15" fill="#3CC4B4"/><rect x="14" y="24" width="36" height="24" rx="9" fill="#0F2A2E"/><g class="ey"><circle cx="25" cy="35" r="3.4" fill="#3CC4B4"/><circle cx="39" cy="35" r="3.4" fill="#3CC4B4"/></g><path d="M28 41 q4 4 8 0" stroke="#F6F8F7" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div class="sh"></div><p>Dot is getting the city ready…</p><div class="bar"><i></i></div></div>
