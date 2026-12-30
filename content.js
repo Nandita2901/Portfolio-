@@ -18,7 +18,9 @@ window.CONTENT = {
   email: "nanditaunairwork@gmail.com",
 
   // The big headline. Wrap a word in <i> </i> to make it orange and italic.
-  heroTitle: "Building a world where <br><i>needs</i> shine",
+  heroTitle: "Designing for a world <br>where <i>people's needs</i> are seen",
+  // one line under the name: your story in the first 10 seconds (draft 29 Dec, awaiting Nandita's pick)
+  heroLine: "",   // removed 29 Dec (Nandita)
 
   /* ---------- Featured work ----------
      Each project:
@@ -57,7 +59,9 @@ window.CONTENT = {
         problem: {
           statement: "First-time volunteers walked into class unprepared and overwhelmed.",
           points: ["Most had never taught before", "A blank page and a busy week", "Low-resource classrooms: a board, chalk, little else"],
-          hmw: "How might we help a first-time volunteer plan a good lesson on their own, on their phone?"
+          hmw: "How might we help a first-time volunteer plan a good lesson on their own, on their phone?",
+          // STAND-IN (30 Dec): free Unsplash photo, Bengaluru classroom. Swap for Nandita's own volunteer photo.
+          photo: { src: "img/volunteers-standin.jpg", alt: "A student writing in Kannada on a worn chalkboard in a Bengaluru classroom", credit: "Photo: Nikhita S, Unsplash" }
         },
         process: [
           { t: "Listened", d: "Talked to volunteers about how they plan" },
@@ -69,7 +73,7 @@ window.CONTENT = {
         research: {
           title: "What volunteers told me",
           findings: [
-            { q: "Didn't know where to start", d: "Planning alone took about 30 minutes." },
+            { q: "Didn't know where to start", d: "They didn't know how to structure a class around what they wanted to teach." },
             { q: "Plan on the go", d: "Between work and class, on a phone." }
           ]
         },
@@ -85,17 +89,18 @@ window.CONTENT = {
           why: "Most of the design work went into the conversation."
         },
         decisions: [
-          { t: "Helps them plan, never plans for them" },
-          { t: "Their idea comes first" },
-          { t: "One question at a time" },
-          { t: "Only what the classroom has" },
-          { t: "No children's names, ever" },
-          { t: "Minutes add up to the real class" }
+          { t: "Helps them plan, never plans for them", d: "On an AI's plan, volunteers stop learning and can't adapt when a lesson isn't working." },
+          { t: "Their idea comes first", d: "AI doesn't know their kids. Volunteers do, and they know what to teach." },
+          { t: "One question at a time", d: "So volunteers don't get overwhelmed by a lot of questions at once." },
+          { t: "Only what the classroom has", d: "NGO classrooms have little money or supplies, so plans cost almost nothing." },
+          { t: "No children's names, ever", d: "So the planner stays secure and children's data stays safe." },
+          { t: "Minutes add up to the real class", d: "If the timing is off, you can't structure the class or finish in time." }
         ],
         feedback: {
           title: "What volunteers said, and what changed",
           items: [
-            { said: "\"Too long, and not detailed enough.\"", changed: "Chat cut to 8-9 short but precise questions. The plan got much deeper: what to say, every question with its answer, and a table to measure each stage." },
+            { said: "\"Too long, and not detailed enough.\"", changed: "Chat cut to 8-9 short but precise questions. The plan got much deeper: what to say, and every question with its answer." },
+            { label: "They asked for", said: "A plan with more structure", changed: "Every plan now follows the same clear sections and ends with a table: each stage, its minutes, and how to check it worked." },
             { label: "They did", said: "Corrected it when it wrote the plan for them", changed: "It now waits for the volunteer's own idea, then builds on it. It helps them plan; it doesn't plan for them." }
           ]
         },
@@ -115,9 +120,13 @@ window.CONTENT = {
       tags: ["AI product", "Conversation design"],
       year: "2026",
       color: "#3CC4B4",
-      art: "img/lesson-planner.jpg",   // real shot of the plugin finishing a plan (was "cards")
-      stat: "1 question",
-      statLabel: "at a time, built for volunteers on their phones",
+      art: "protovideo",   // was "img/lesson-planner.jpg"; recording from portfolio v2 (30 Dec)   // real shot of the plugin finishing a plan (was "cards")
+      stat: "6×",
+      statLabel: "faster lesson planning",
+      cardTitle: "Helps volunteers plan a lesson 6× faster",
+      cardWhat: "An AI lesson planner for first-time volunteer teachers, who used to walk into class unprepared. It helps them plan their own lesson, one question at a time.",
+      lede: "Volunteers walked into class unprepared and overwhelmed. I designed a chat that helps them plan their own lesson, one question at a time.",   // from portfolio v2
+      did: "Conversation design",   // from portfolio v2
       change: "Volunteers walk into class prepared, so children get a better lesson.",
       outcome: "Volunteers tested it on their phones and reached finished, time-fitted lesson plans. Their first feedback reshaped it: shorter chat, more detailed plan.",
       nda: "",
@@ -137,9 +146,13 @@ window.CONTENT = {
       tags: ["Design systems", "Enterprise UX"],
       year: "",
       color: "#3CC4B4",
-      art: "system",
+      art: "beforeafter",   // was "system"; slider from portfolio v2
       stat: "4×",
-      statLabel: "faster for developers to build each screen",
+      statLabel: "faster to build each screen",
+      cardTitle: "Each screen built 4× faster",
+      cardWhat: "One design system for an insurer's legacy tools. Every old application looked and behaved differently, so as part of the UX team I created the shared parts that bring them together.",
+      lede: "Every old application looked and behaved differently. As part of the UX team, I created the shared parts that brought them together.",   // from portfolio v2
+      did: "Design systems",   // from portfolio v2
       change: "Employees get one clear way of working instead of relearning every screen.",
       outcome: "Developers built a screen in half a day instead of two, about 4× faster, and these apps became the only consistent ones in the company.",
       nda: "Under NDA. Company and screens are anonymised.",
@@ -159,9 +172,13 @@ window.CONTENT = {
       tags: ["Strategy", "Research"],
       year: "In progress",
       color: "#3CC4B4",
-      art: "matrix",
+      art: "stages",   // was "matrix"; stage slider from portfolio v2
       stat: "Now",
-      statLabel: "exploring why freshers and seniors rarely connect",
+      statLabel: "an idea I'm exploring",
+      cardTitle: "Exploring how freshers can learn from seniors",
+      cardWhat: "A mentoring idea nobody assigned me. Freshers sit next to experienced people at work, yet rarely learn from them.",
+      lede: "Nobody assigned me this one. I noticed that freshers sit next to experienced people and rarely learn from them.",   // from portfolio v2
+      did: "UI design",   // from portfolio v2
       change: "Freshers learn from the seniors sitting next to them.",
       outcome: "In progress. I'm researching this now and will share what I learn.",
       nda: "Anonymised.",
@@ -182,7 +199,7 @@ window.CONTENT = {
   aboutLine: "",   // shown right under "About me."
   // your story, shown in About under the line above
   story: "",   // (removed 18 Dec: the tagline below says it)
-  quote: "I design for the world I want to live in: one where people's needs are noticed and met, not worked around.",   // the big line in About
+  quote: "I work across companies and NGOs. Companies taught me to design for scale. NGOs taught me to design with almost nothing, pay attention to people and to listen first. I bring both to everything I make.",   // 30 Dec, Nandita picked; old: "I design for the world I want to live in..."   // the big line in About
   workIntro: "Three pieces of the world I want to live in.",   // shown under "My work"
   mixLine: "I mix<br>strategy + design",
 
@@ -212,7 +229,7 @@ window.CONTENT = {
     name: "Dot",
     map:        { react: "Click a pin to explore!", more: "Each pin in the city opens a part of Nandita's story: My work at the domed landmark, About me on the flyover, Experience at the landmark's front door, and Say hi up in the glass offices." },
     hero:       { react: "Hiya! Scroll down to fly in", more: "Welcome to Nandita's corner of the city! She's a strategic designer in Bengaluru who works out the real problem before designing anything. Scroll down, I'll tag along." },
-    work:       { react: "Ooh, the good stuff!", more: "Three projects: an AI lesson planner for volunteer teachers, a design system that made developers about 4x faster, and an idea she's exploring now. Pick one!" },
+    work:       { react: "Ooh, the good stuff!", more: "Three projects: an AI lesson planner that made lesson planning 6x faster, a design system that made developers about 4x faster, and an idea she's exploring now. Pick one!" },
     hello:      { react: "That's her! 👋", more: "A strategist and a designer. Research, service design and UX, with a soft spot for work that makes life better for people." },
     experience: { react: "She's been busy!", more: "Full-time UX designer at LTM since 2025, after internships at Aubergine, All Well, Aline Partner and Monster.com. She also volunteers with Make a Difference and Creative Dignity." },
     words:      { react: "Aww, blushing", more: "What people who've worked with her say." },

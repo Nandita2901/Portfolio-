@@ -21,10 +21,11 @@
       (I.note ? '<p class="lp-note">' + esc(I.note) + '</p>' : '') + '</div>' +
       '</div></section>';
     // 2. problem
-    h += '<section class="lp-sec lp-problem"><div class="lp-in"><p class="lp-eyebrow">The problem</p>' +
+    h += '<section class="lp-sec lp-problem"><div class="lp-in' + (Pr.photo ? ' lp-has-photo' : '') + '"><div class="lp-ptext"><p class="lp-eyebrow">The problem</p>' +
       '<h2 class="lp-big">' + esc(Pr.statement) + '</h2>' +
       '<ul class="lp-pts">' + (Pr.points || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-      (Pr.hmw ? '<p class="lp-hmw">' + esc(Pr.hmw) + '</p>' : '') + '</div></section>';
+      (Pr.hmw ? '<p class="lp-hmw">' + esc(Pr.hmw) + '</p>' : '') + '</div>' +
+      (Pr.photo ? '<figure class="lp-photo"><img src="' + esc(Pr.photo.src) + '" alt="' + esc(Pr.photo.alt || '') + '" loading="lazy"><figcaption>' + esc(Pr.photo.credit || '') + '</figcaption></figure>' : '') + '</div></section>';
     // 3. process + research
     h += '<section class="lp-sec lp-process"><div class="lp-in"><p class="lp-eyebrow">Process</p><h2 class="lp-h2">From a blank page to a tested skill</h2><div class="lp-proc"><ol class="lp-steps">' +
       (P.process || []).map(function (s, k) { return '<li><span class="lp-dot">' + (k + 1) + '</span><b>' + esc(s.t) + '</b><p>' + esc(s.d) + '</p></li>'; }).join('') + '</ol>' +
@@ -38,10 +39,10 @@
       (Fe.why ? '<p class="lp-why">' + esc(Fe.why) + '</p>' : '') + '</div></section>';
     // 5. the rules
     h += '<section class="lp-sec lp-decisions"><div class="lp-in"><p class="lp-eyebrow">Design decisions</p><h2 class="lp-h2">Six rules that shaped the conversation</h2><div class="lp-rules">' +
-      (P.decisions || []).map(function (s, k) { return '<div class="lp-rule"><span class="lp-n">' + pad(k + 1) + '</span><b>' + esc(s.t) + '</b></div>'; }).join('') + '</div></div></section>';
+      (P.decisions || []).map(function (s, k) { return '<div class="lp-rule"><span class="lp-n">' + pad(k + 1) + '</span><div><b>' + esc(s.t) + '</b>' + (s.d ? '<p class="lp-rd">' + esc(s.d) + '</p>' : '') + '</div></div>'; }).join('') + '</div></div></section>';
     // 6. solution
     h += '<section class="lp-sec lp-solution"><div class="lp-in lp-sol">' +
-      '<div class="lp-sheet" aria-label="Example of a finished plan"><p class="lp-sheet-t">Lesson plan · Fractions · Grade 6</p>' +
+      '<div class="lp-sheet" role="group" aria-label="Example of a finished plan"><p class="lp-sheet-t">Lesson plan · Fractions · Grade 6</p>' +
       (S.plan || []).map(function (r) { return '<div class="lp-row"><b>' + esc(r.h) + '</b><span>' + esc(r.d) + '</span></div>'; }).join('') + '</div>' +
       '<div><p class="lp-eyebrow">The solution</p><h2 class="lp-h2">A short chat that ends in a plan</h2>' +
       '<div class="lp-flow">' + (S.flow || []).map(function (f, k, a) { return '<span class="lp-fl"><span class="lp-chip' + (k === a.length - 1 ? ' lp-chip-end' : '') + '">' + esc(f) + '</span>' + (k < a.length - 1 ? '<i aria-hidden="true">→</i>' : '') + '</span>'; }).join('') + '</div></div></div></section>';
@@ -50,7 +51,7 @@
     if (Fb) h += '<section class="lp-sec lp-fb"><div class="lp-in"><p class="lp-eyebrow">Feedback</p><h2 class="lp-h2">' + esc(Fb.title) + '</h2><div class="lp-fbs">' +
       (Fb.items || []).map(function (f) { return '<div class="lp-fbi"><div class="lp-said"><span>' + esc(f.label || 'They said') + '</span><p>' + esc(f.said) + '</p></div><i aria-hidden="true">↓</i><div class="lp-chg"><span>So I changed</span><p>' + esc(f.changed) + '</p></div></div>'; }).join('') + '</div></div></section>';
     // 8. final product + live prototype
-    h += '<section class="lp-sec lp-product" id="lp-try"><div class="lp-in lp-split"><div class="lp-pcol"><div class="lpp-mode" role="group" aria-label="Prototype mode"><button type="button" data-m="replay" aria-pressed="true">Sample chat</button><button type="button" data-m="live" aria-pressed="false">Try it live</button></div><div class="lp-phone"><div class="lp-proto" aria-label="Live lesson planner prototype"></div></div></div><div class="lp-ptxt"><p class="lp-eyebrow">Final product</p>' +
+    h += '<section class="lp-sec lp-product" id="lp-try"><div class="lp-in lp-split"><div class="lp-pcol"><div class="lpp-mode" role="group" aria-label="Prototype mode"><button type="button" data-m="replay" aria-pressed="true">Sample chat</button><button type="button" data-m="live" aria-pressed="false">Try it live</button></div><div class="lp-phone"><div class="lp-proto" role="region" aria-label="Live lesson planner prototype"></div></div></div><div class="lp-ptxt"><p class="lp-eyebrow">Final product</p>' +
       '<h2 class="lp-big">' + esc(F.headline) + '</h2>' +
       '<div class="lp-feats">' + (F.features || []).map(function (s) { return '<div class="lp-feat-i"><b>' + esc(s.n).replace(/ /g, '<br>') + '</b><span>' + esc(s.l) + '</span></div>'; }).join('') + '</div>' +
       (F.hint ? '<p class="lp-hint">' + esc(F.hint) + '</p>' : '') + '</div></div></section>';
