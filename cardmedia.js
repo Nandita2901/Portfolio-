@@ -70,7 +70,8 @@
   function wire() {
     document.querySelectorAll('.cm-vid video').forEach(function (v) {
       if (v.dataset.w) return; v.dataset.w = 1; var box = v.closest('.cm-vid'), pb = box.querySelector('.cm-pp');
-      if (still) { v.removeAttribute('autoplay'); v.pause(); pb.dataset.held = '1'; }
+      /* 31 Dec (Nandita): always starts by itself. muted must be set as a property: the attribute alone is ignored when the video is added with innerHTML, and browsers block unmuted autoplay. The pause button stays for anyone who wants it still. */
+      v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.autoplay = true;
       var lab = function () { box.classList.toggle('off', v.paused); pb.setAttribute('aria-label', v.paused ? 'Play the video' : 'Pause the video'); };
       v.addEventListener('play', lab); v.addEventListener('pause', lab); lab();
       new IntersectionObserver(function (e) { if (!e[0].isIntersecting) v.pause(); else if (!pb.dataset.held) v.play().catch(function () {}); }, { threshold: .25 }).observe(box);
