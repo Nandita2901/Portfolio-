@@ -886,7 +886,7 @@ html body .anim .fade.in{transform:none!important}
     city.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
     city.style.opacity = clamp((p - .2) / .45).toFixed(3);
     var vid = city.querySelector('video');
-    if (vid) { var want = !still && !document.querySelector('.cpage') && +city.style.opacity > .02 && !document.hidden; if (want && vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!want && !vid.paused) vid.pause(); }
+    if (vid) { var want = /* 31 Dec: plays even with Reduce motion (Nandita) */ !document.querySelector('.cpage') && +city.style.opacity > .02 && !document.hidden; if (want && vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!want && !vid.paused) vid.pause(); }
     // keep pins the same size on screen and light up the one for the section in view
     var onI = -1; PINS.forEach(function (q, n) { if (q[0] === window.__focus) onI = n; });
     var artL = aL;
@@ -3046,6 +3046,8 @@ window.dcMount(Component, document.getElementById('tpl'), document.body, { anima
   ['touchend', 'click', 'pointerup', 'keydown'].forEach(function (t) { addEventListener(t, kick, { passive: true, capture: true }); });
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', prep); else prep();
   setTimeout(prep, 0); addEventListener('load', prep);
+  /* 31 Dec (Nandita: city was frozen): keep the city playing whenever it is on screen, also with Reduce motion on */
+  setInterval(function () { var v = vid(); if (!v || !v.paused || document.hidden || document.querySelector('.cpage')) return; prep(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }, 700);
 })();
 </script>
 <style>
